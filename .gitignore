@@ -1,0 +1,23 @@
+# Compilación Arduino / ESP32
+**/build/
+*.elf
+*.bin
+*.map
+*.hex
+
+# Datasets descargados al reentrenar (se descargan automáticamente con generar_modelo.py)
+training/*.tsv
+training/*.tsv.bz2
+training/*.part
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
