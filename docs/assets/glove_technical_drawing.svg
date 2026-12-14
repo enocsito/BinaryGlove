@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="1660" height="1270" viewBox="0 0 1660 1270" role="img" aria-labelledby="title desc">
+  <title id="title">BinaryGlove — Technical Hardware Drawing</title>
+  <desc id="desc">Two views of the right-hand glove and a detail of the bottom side of the perfboard. The palmar view shows the twelve capacitive touch pads. The dorsal view shows the longitudinal perfboard with the ESP32-S3, MAX98357A amplifier, 1 W 7-ohm phone speaker, and 18650 Li-ion battery inside a transparent enclosure. The underside detail shows solder pads, jumper wires, TP4056 charger, and MT3608 boost converter, plus power and I2S functional wiring.</desc>
+  <defs>
+    <style>
+      text { font-family: Helvetica, Arial, sans-serif; fill: #111827; }
+      .title { font-size: 38px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #374151; }
+      .meta { font-size: 13px; font-weight: 700; letter-spacing: 1.4px; fill: #1E3A5F; }
+      .view { font-size: 23px; font-weight: 700; fill: #1E3A5F; }
+      .view-detail { font-size: 16px; fill: #374151; }
+      .group { font-size: 13px; font-weight: 700; letter-spacing: 1.1px; }
+      .label, .strong { font-size: 15px; }
+      .strong, .gpio { font-weight: 700; }
+      .note { font-size: 14px; fill: #374151; }
+      .micro { font-size: 12px; }
+      .mcu-label { font-size: 15px; font-weight: 700; fill: #1E3A5F; }
+      .rule, .leader, .seam, .detail, .power, .i2s, .touch, .audio { fill: none; }
+      .rule { stroke: #94A3B8; stroke-width: 0.9; }
+      .leader { stroke: #475569; stroke-width: 0.9; stroke-linejoin: miter; }
+      .dot { fill: #475569; }
+      .hand { fill: #F8FAFC; stroke: #111827; stroke-width: 1.5; stroke-linejoin: round; }
+      .bare { fill: #FFFFFF; }
+      .seam { stroke: #475569; stroke-width: 0.9; stroke-dasharray: 3 3; }
+      .metal, .module, .case, .board, .mcu { stroke-width: 1.2; }
+      .metal { fill: #F1F5F9; stroke: #111827; }
+      .case { fill: #F8FAFC; stroke: #111827; }
+      .board { fill: #FFFFFF; stroke: #475569; }
+      .module { fill: #F1F5F9; stroke: #111827; }
+      .mcu { fill: #F1F5F9; stroke: #1E3A5F; }
+      .detail { stroke: #374151; stroke-width: 1.2; }
+      .power { stroke: #111827; stroke-width: 2; }
+      .i2s, .audio { stroke: #374151; stroke-width: 1.2; }
+      .touch { stroke: #374151; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .pin { fill: #FFFFFF; stroke: #374151; stroke-width: 1.2; }
+      .junction { fill: #111827; }
+      .perforada { fill: url(#perforations); stroke: #111827; stroke-width: 1.2; }
+      .soldaduras { fill: url(#pads); stroke: #475569; stroke-width: 0.9; }
+      .cubierta-mazo { stroke: #374151; stroke-width: 5; fill: none; stroke-linecap: round; }
+    </style>
+    <path id="contour" d="M69 573 L66 509
+      C40 489 24 446 14 409 C4 371 6 319 8 267 V127
+      C8 108 18 96 33 96 C49 96 59 109 59 127 V231
+      Q59 236 63 236 Q68 236 68 231 V64
+      C68 45 79 32 95 32 C111 32 122 45 122 64 V213
+      Q122 219 127 219 Q132 219 132 213 V33
+      C132 14 144 0 161 0 C178 0 189 14 189 33 V216
+      Q189 222 194 222 Q199 222 199 216 V61
+      C199 41 210 28 227 28 C244 28 255 42 255 62 V264
+      C256 282 260 298 267 309 C281 295 293 271 303 243
+      C310 226 324 220 334 225 C347 231 345 246 341 261
+      C333 293 323 323 310 351 C293 393 287 443 256 478
+      C243 493 228 505 219 513 L216 573 Z"/>
+    <clipPath id="inside-glove"><use href="#contour"/></clipPath>
+    <g id="silhouette">
+      <use href="#contour" class="hand"/>
+      <g clip-path="url(#inside-glove)">
+        <path class="bare" d="M263 313 Q280 324 322 325 H360 V202 H263 Z"/>
+        <path class="seam" d="M263 313 Q280 324 322 325"/>
+        <path class="seam" d="M56 523 Q143 531 229 523 M58 552 Q143 558 226 552"/>
+      </g>
+      <use href="#contour" class="hand" style="fill:none"/>
+    </g>
+    <g id="contact">
+      <circle r="10.5" class="metal"/>
+      <circle r="6.8" class="detail" style="stroke-width:0.65"/>
+    </g>
+    <g id="screw">
+      <circle r="3.8" class="pin"/>
+      <path d="M-2 0 H2" class="detail" style="stroke-width:0.8"/>
+    </g>
+    <pattern id="perforations" width="11" height="11" patternUnits="userSpaceOnUse">
+      <rect width="11" height="11" fill="#F1F5F9"/>
+      <circle cx="5.5" cy="5.5" r="1.65" fill="#FFFFFF" stroke="#475569" stroke-width="0.65"/>
+    </pattern>
+    <pattern id="pads" width="14" height="26" patternUnits="userSpaceOnUse">
+      <rect width="14" height="26" fill="#F8FAFC"/>
+      <rect x="2.5" y="1" width="9" height="23" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="0.65"/>
+      <circle cx="7" cy="7" r="1.8" fill="#FFFFFF" stroke="#475569" stroke-width="0.65"/>
+      <circle cx="7" cy="18" r="1.8" fill="#FFFFFF" stroke="#475569" stroke-width="0.65"/>
+    </pattern>
+    <marker id="power-arrow" viewBox="0 0 7 7" refX="7" refY="3.5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L7 3.5 0 7 Z" fill="#111827"/>
+    </marker>
+  </defs>
+
+  <rect width="1660" height="1270" fill="#FFFFFF"/>
+  <text x="36" y="64" class="title">BinaryGlove — Technical Hardware Drawing</text>
+  <text x="38" y="94" class="subtitle">Right hand · capacitive touch interface, MCU control, power supply &amp; I2S audio</text>
+  <text x="1622" y="54" text-anchor="end" class="meta">BINARYGLOVE PROJECT</text>
+  <text x="1622" y="79" text-anchor="end" class="note">Hardware Technical Documentation</text>
+  <path d="M36 115 H1624 M830 129 V840 M36 855 H1624 M830 870 V1205 M36 1219 H1624" class="rule"/>
+
+  <g id="palmar-view">
+    <text x="38" y="151" class="view">PALMAR VIEW</text>
+    <text x="38" y="175" class="view-detail">Capacitive touch interface</text>
+    <use href="#silhouette" transform="translate(272 265)"/>
+
+    <g id="palmar-contacts" transform="translate(272 265)">
+      <g id="palmar-ring">
+        <use href="#contact" x="95" y="65" data-gpio="9"/>
+        <use href="#contact" x="95" y="136" data-gpio="10"/>
+        <use href="#contact" x="95" y="198" data-gpio="11"/>
+      </g>
+      <g id="palmar-pinky">
+        <use href="#contact" x="33" y="133" data-gpio="12"/>
+        <use href="#contact" x="33" y="187" data-gpio="13"/>
+        <use href="#contact" x="33" y="235" data-gpio="14"/>
+      </g>
+      <g id="palmar-middle">
+        <use href="#contact" x="161" y="41" data-gpio="5"/>
+        <use href="#contact" x="161" y="114" data-gpio="6"/>
+        <use href="#contact" x="161" y="177" data-gpio="7"/>
+      </g>
+      <g id="palmar-index">
+        <use href="#contact" x="227" y="69" data-gpio="1"/>
+        <use href="#contact" x="227" y="141" data-gpio="2"/>
+        <use href="#contact" x="227" y="207" data-gpio="4"/>
+      </g>
+    </g>
+
+    <g id="palmar-leaders">
+      <g data-gpio="9"><path class="leader" d="M264 305 H338 V330 H367"/><circle class="dot" cx="367" cy="330" r="2.4"/></g>
+      <g data-gpio="10"><path class="leader" d="M264 328 H336 V401 H367"/><circle class="dot" cx="367" cy="401" r="2.4"/></g>
+      <g data-gpio="11"><path class="leader" d="M264 351 H333 V463 H367"/><circle class="dot" cx="367" cy="463" r="2.4"/></g>
+      <g data-gpio="12"><path class="leader" d="M264 398 H305"/><circle class="dot" cx="305" cy="398" r="2.4"/></g>
+      <g data-gpio="13"><path class="leader" d="M264 452 H305"/><circle class="dot" cx="305" cy="452" r="2.4"/></g>
+      <g data-gpio="14"><path class="leader" d="M264 500 H305"/><circle class="dot" cx="305" cy="500" r="2.4"/></g>
+      <g data-gpio="5"><path class="leader" d="M633 215 H464 V306 H433"/><circle class="dot" cx="433" cy="306" r="2.4"/></g>
+      <g data-gpio="6"><path class="leader" d="M633 238 H467 V379 H433"/><circle class="dot" cx="433" cy="379" r="2.4"/></g>
+      <g data-gpio="7"><path class="leader" d="M633 261 H469 V442 H433"/><circle class="dot" cx="433" cy="442" r="2.4"/></g>
+      <g data-gpio="1"><path class="leader" d="M633 334 H499"/><circle class="dot" cx="499" cy="334" r="2.4"/></g>
+      <g data-gpio="2"><path class="leader" d="M633 406 H499"/><circle class="dot" cx="499" cy="406" r="2.4"/></g>
+      <g data-gpio="4"><path class="leader" d="M633 472 H499"/><circle class="dot" cx="499" cy="472" r="2.4"/></g>
+      <path class="leader" d="M633 540 H597 V512"/><circle class="dot" cx="597" cy="512" r="2.4"/>
+    </g>
+
+    <g id="palmar-labels">
+      <text x="48" y="282" class="group">RING</text>
+      <text x="48" y="310" class="label"><tspan class="gpio">GPIO 9</tspan><tspan> · Braille dot 3</tspan></text>
+      <text x="48" y="333" class="label"><tspan class="gpio">GPIO 10</tspan><tspan> · Braille dot 6</tspan></text>
+      <text x="48" y="356" class="label"><tspan class="gpio">GPIO 11</tspan><tspan> · Edit pattern / Enter</tspan></text>
+
+      <text x="48" y="380" class="group">PINKY</text>
+      <text x="48" y="403" class="strong">GPIO 12</text>
+      <text x="48" y="421" class="note">Request / cycle suggestions</text>
+      <text x="48" y="457" class="label"><tspan class="gpio">GPIO 13</tspan><tspan> · Accept suggestion</tspan></text>
+      <text x="48" y="505" class="strong">GPIO 14</text>
+      <text x="48" y="523" class="note">Dismiss / mute / reread</text>
+
+      <text x="642" y="194" class="group">MIDDLE</text>
+      <text x="642" y="220" class="label"><tspan class="gpio">GPIO 5</tspan><tspan> · Braille dot 2</tspan></text>
+      <text x="642" y="243" class="label"><tspan class="gpio">GPIO 6</tspan><tspan> · Braille dot 5</tspan></text>
+      <text x="642" y="266" class="label"><tspan class="gpio">GPIO 7</tspan><tspan> · Digit / backspace</tspan></text>
+
+      <text x="642" y="310" class="group">INDEX</text>
+      <text x="642" y="339" class="label"><tspan class="gpio">GPIO 1</tspan><tspan> · Braille dot 1</tspan></text>
+      <text x="642" y="411" class="label"><tspan class="gpio">GPIO 2</tspan><tspan> · Braille dot 4</tspan></text>
+      <text x="642" y="477" class="label"><tspan class="gpio">GPIO 4</tspan><tspan> · Letter / space</tspan></text>
+      <text x="642" y="545" class="strong">Bare thumb</text>
+      <text x="642" y="565" class="note">Touches capacitive pads.</text>
+    </g>
+  </g>
+
+  <g id="dorsal-view">
+    <text x="850" y="151" class="view">DORSAL VIEW</text>
+    <text x="850" y="175" class="view-detail">Final assembly · longitudinal board under transparent enclosure</text>
+    <use href="#silhouette" transform="translate(1356 265) scale(-1 1)"/>
+
+    <g id="touch-harnesses">
+      <path id="harness-index" data-gpios="1 2 4" class="touch" d="M1129 384 V445 H1138 V554.5"/>
+      <path id="harness-middle" data-gpios="5 6 7" class="touch" d="M1195 361 V452 H1169 V554.5"/>
+      <path id="harness-ring" data-gpios="9 10 11" class="touch" d="M1261 392 V459 H1200 V554.5"/>
+      <path id="harness-pinky" data-gpios="12 13 14" class="touch" d="M1323 420 V466 H1231 V554.5"/>
+      <path class="cubierta-mazo" d="M1138 534 V549 M1169 534 V549 M1200 534 V549 M1231 534 V549"/>
+      <circle class="pin" cx="1129" cy="384" r="2.7"/><circle class="pin" cx="1195" cy="361" r="2.7"/>
+      <circle class="pin" cx="1261" cy="392" r="2.7"/><circle class="pin" cx="1323" cy="420" r="2.7"/>
+    </g>
+
+    <g id="dorsal-assembly" transform="translate(1213 834) scale(0.86) translate(-1203 -816)">
+      <rect x="1094" y="472" width="218" height="344" rx="17" class="case" style="fill-opacity:0.37"/>
+      <rect x="1107" y="491" width="187" height="307" rx="2" class="perforada"/>
+
+      <g id="esp32-s3">
+        <rect x="1118" y="516" width="113" height="226" rx="2" class="mcu"/>
+        <path d="M1126 524 V730 M1223 524 V730" class="detail" style="stroke-width:3;stroke-dasharray:2 7"/>
+        <rect x="1137" y="648" width="74" height="76" rx="2" class="board"/>
+        <rect x="1142" y="652" width="64" height="49" rx="2" class="mcu"/>
+        <text x="1174" y="673" text-anchor="middle" class="mcu-label" style="font-size:13px">ESP32-S3</text>
+        <text x="1174" y="691" text-anchor="middle" class="micro">N16R8</text>
+        <path d="M1146 706 V717 H1153 V707 H1160 V717 H1167 V707 H1174 V717 H1181 V707 H1188 V717 H1195" class="detail"/>
+        <rect x="1148" y="624" width="13" height="13" class="board"/><circle class="pin" cx="1154.5" cy="630.5" r="2.8"/>
+        <rect x="1171" y="624" width="13" height="13" class="board"/><circle class="pin" cx="1177.5" cy="630.5" r="2.8"/>
+        <rect x="1191" y="595" width="16" height="20" class="board"/>
+        <g id="esp32-ports">
+          <rect x="1133" y="510" width="25" height="34" rx="2" class="board"/>
+          <rect x="1137" y="508" width="17" height="10" rx="3" class="module"/>
+          <rect x="1185" y="510" width="25" height="34" rx="2" class="board"/>
+          <rect x="1189" y="508" width="17" height="10" rx="3" class="module"/>
+        </g>
+      </g>
+
+      <g id="speaker">
+        <path d="M1139 548 H1170 V554 H1179 V571 L1171 579 V588 H1184 V596 H1177 V609
+                 H1170 V616 H1137 V613 H1129 V566 H1134 V554 H1139 Z" class="module"/>
+        <rect x="1137" y="556" width="28" height="29" rx="3" class="board"/>
+        <rect x="1138" y="591" width="29" height="18" rx="3" class="board"/>
+        <path d="M1146 548 V542 H1159 V548" class="detail"/>
+        <circle cx="1170" cy="610" r="2.2" class="pin"/>
+      </g>
+
+      <g id="max98357a">
+        <rect x="1119" y="748" width="65" height="39" rx="2" class="module"/>
+        <rect x="1136" y="752" width="34" height="14" class="board"/>
+        <use href="#screw" x="1144" y="759"/><use href="#screw" x="1162" y="759"/>
+        <rect x="1144" y="769" width="15" height="10" class="board"/>
+        <path d="M1127 781 H1178" class="detail" style="stroke-dasharray:2 5"/>
+      </g>
+
+      <g id="installed-battery">
+        <rect x="1236" y="502" width="49" height="274" rx="5" class="module"/>
+        <rect x="1241" y="508" width="39" height="262" rx="4" class="board"/>
+        <path d="M1247 515 L1274 519 1247 523 1274 527 1247 531" class="detail"/>
+        <rect x="1243" y="534" width="35" height="212" rx="9" class="metal"/>
+        <path d="M1244 548 H1277 M1244 732 H1277" class="detail"/>
+        <path d="M1255 541 H1266 M1255 739 H1266 M1260.5 735 V743 M1253 759 H1268" class="detail"/>
+        <text x="1260.5" y="640" text-anchor="middle" class="micro" transform="rotate(-90 1260.5 640)">Li-ion 18650</text>
+      </g>
+
+      <rect x="1094" y="472" width="218" height="344" rx="17" class="detail"/>
+      <rect x="1101" y="480" width="204" height="328" rx="12" class="detail" style="stroke:#475569;stroke-width:0.9"/>
+      <path d="M1122 802 H1284 M1122 486 H1284" class="detail" style="stroke-width:0.9"/>
+    </g>
+
+    <g id="dorsal-leaders">
+      <path class="leader" d="M1052 424 H1129"/><circle class="dot" cx="1129" cy="424" r="2.4"/>
+      <path class="leader" d="M1052 633.6 H1149.4"/><circle class="dot" cx="1149.4" cy="633.6" r="2.4"/>
+      <path class="leader" d="M1052 681.8 H1130.4"/><circle class="dot" cx="1130.4" cy="681.8" r="2.4"/>
+      <path class="leader" d="M1052 725.6 H1139.9"/><circle class="dot" cx="1139.9" cy="725.6" r="2.4"/>
+      <path class="leader" d="M1052 791.9 H1140.8"/><circle class="dot" cx="1140.8" cy="791.9" r="2.4"/>
+      <path class="leader" d="M1400 580.3 H1306.7"/><circle class="dot" cx="1306.7" cy="580.3" r="2.4"/>
+      <path class="leader" d="M1400 688.7 H1277.5"/><circle class="dot" cx="1277.5" cy="688.7" r="2.4"/>
+    </g>
+    <g id="dorsal-labels">
+      <text x="852" y="419" class="strong">01 · Four touch harnesses</text>
+      <text x="852" y="439" class="note">Three channels per finger</text>
+      <text x="852" y="629" class="strong">02 · Phone speaker</text>
+      <text x="852" y="648" class="note">1 W · 7 Ω</text>
+      <text x="852" y="687" class="strong">03 · Perfboard</text>
+      <text x="852" y="721" class="strong">04 · ESP32-S3 N16R8</text>
+      <text x="852" y="740" class="note">Controller board</text>
+      <text x="852" y="787" class="strong">05 · MAX98357A</text>
+      <text x="852" y="806" class="note">I2S audio amplifier</text>
+      <text x="1410" y="585" class="strong">06 · Clear enclosure</text>
+      <text x="1410" y="684" class="strong">07 · Li-ion 18650</text>
+      <text x="1410" y="703" class="note">Battery holder · 3.7 V</text>
+    </g>
+  </g>
+
+  <g id="underside-detail">
+    <text x="38" y="886" class="view">BOARD UNDERSIDE DETAIL</text>
+    <text x="38" y="910" class="view-detail">Solder pads, jumper wires &amp; power regulation modules</text>
+
+    <rect x="89" y="958" width="515" height="211" rx="2" class="perforada"/>
+    <rect x="101" y="967" width="490" height="40" class="soldaduras"/>
+    <rect x="101" y="1048" width="490" height="60" class="soldaduras"/>
+    <rect x="101" y="1123" width="490" height="31" class="soldaduras"/>
+    <g id="solder-and-jumpers">
+      <path class="detail" d="M116 1066 C143 1017 209 992 273 979
+        M133 1066 C192 1010 315 997 409 979
+        M174 1066 C188 1010 164 975 224 975
+        M260 1066 C262 1005 318 1005 416 989
+        M274 1066 C286 1026 335 995 451 979
+        M288 1066 C305 1024 390 1029 464 984
+        M369 1066 C374 1028 433 1003 543 1002
+        M132 980 C213 950 332 1006 424 1023
+        M415 981 C431 940 497 908 549 976
+        M470 1052 C468 1024 515 1018 555 1011"
+        style="stroke-width:1.9"/>
+      <path class="cubierta-mazo" d="M149 925 L153 947 M206 923 L205 946 M337 921 L344 947 M358 922 L369 946"/>
+      <path class="touch" d="M153 947 C153 977 158 1008 150 1055
+        M205 946 C208 981 207 1005 196 1055
+        M344 947 C349 978 329 1006 330 1055
+        M369 946 C377 969 375 1008 359 1055"/>
+      <path d="M115 974 H407 M115 1057 H392" class="detail" style="stroke-width:4.2;stroke-dasharray:3 11;stroke-linecap:round"/>
+    </g>
+
+    <g id="tp4056-and-usb">
+      <rect x="423" y="1037" width="94" height="129" rx="2" class="module"/>
+      <path d="M432 1044 H506" class="detail" style="stroke-width:4;stroke-dasharray:5 18"/>
+      <rect x="439" y="1058" width="16" height="12" class="board"/>
+      <rect x="475" y="1058" width="23" height="14" class="board"/>
+      <rect x="457" y="1086" width="26" height="25" class="board"/>
+      <path d="M451 1091 H457 M451 1098 H457 M451 1105 H457 M483 1091 H489 M483 1098 H489 M483 1105 H489" class="detail"/>
+      <rect x="450" y="1136" width="40" height="33" rx="2" class="board"/>
+      <rect x="453" y="1161" width="34" height="12" rx="4" class="module"/>
+      <path d="M461 1167 H479" class="detail"/>
+    </g>
+    <g id="mt3608">
+      <rect x="526" y="993" width="92" height="173" rx="2" class="module"/>
+      <rect x="533" y="1000" width="13" height="16" class="board"/>
+      <rect x="598" y="1000" width="13" height="16" class="board"/>
+      <circle cx="562" cy="1044" r="19" class="board"/>
+      <circle cx="562" cy="1044" r="14" class="detail"/>
+      <rect x="583" y="1057" width="17" height="12" class="board"/>
+      <rect x="563" y="1083" width="43" height="30" class="board"/>
+      <circle cx="596" cy="1098" r="5.8" class="detail"/>
+      <path d="M592 1098 H600 M596 1094 V1102" class="detail"/>
+      <rect x="533" y="1142" width="13" height="16" class="board"/>
+      <rect x="598" y="1142" width="13" height="16" class="board"/>
+    </g>
+
+    <g id="underside-leaders">
+      <path d="M635 939 H615 V974 H570" class="leader"/><circle class="dot" cx="570" cy="974" r="2.4"/>
+      <path d="M635 1036 H618" class="leader"/><circle class="dot" cx="618" cy="1036" r="2.4"/>
+      <path d="M635 1185 H470 V1173" class="leader"/><circle class="dot" cx="470" cy="1173" r="2.4"/>
+    </g>
+    <g id="underside-labels">
+      <text x="645" y="944" class="strong">08 · Solder pads</text>
+      <text x="645" y="963" class="note">Bottom side of perfboard</text>
+      <text x="645" y="1041" class="strong">09 · MT3608</text>
+      <text x="645" y="1060" class="note">DC-DC boost to 5 V</text>
+      <text x="645" y="1180" class="strong">10 · TP4056</text>
+      <text x="645" y="1199" class="note">Charging &amp; protection · USB-C</text>
+    </g>
+  </g>
+
+  <g id="functional-connections">
+    <text x="850" y="886" class="view">FUNCTIONAL CONNECTIONS</text>
+    <text x="850" y="910" class="view-detail">Power distribution &amp; I2S audio bus</text>
+
+    <g id="power-path">
+      <rect x="852" y="934" width="142" height="58" class="module"/>
+      <rect x="1016" y="934" width="120" height="58" class="module"/>
+      <rect x="1158" y="934" width="143" height="58" class="module"/>
+      <rect x="1323" y="934" width="113" height="58" class="module"/>
+      <g text-anchor="middle">
+        <text x="923" y="957" class="strong">Li-ion 18650</text>
+        <text x="923" y="977" class="note">3.7 V nominal</text>
+        <text x="1076" y="957" class="strong">TP4056</text>
+        <text x="1076" y="977" class="note">USB-C</text>
+        <text x="1229.5" y="957" class="strong">Power Switch</text>
+        <text x="1229.5" y="977" class="note">Slide ON / OFF</text>
+        <text x="1379.5" y="957" class="strong">MT3608</text>
+        <text x="1379.5" y="977" class="note">DC-DC</text>
+      </g>
+      <path class="power" d="M994 963 H1016" marker-start="url(#power-arrow)" marker-end="url(#power-arrow)"/>
+      <path class="power" d="M1136 963 H1158" marker-end="url(#power-arrow)"/>
+      <path class="power" d="M1301 963 H1323" marker-end="url(#power-arrow)"/>
+      <path class="power" d="M1379.5 992 V1033 H927 V1086" marker-end="url(#power-arrow)"/>
+      <path class="power" d="M1295.5 1033 V1086" marker-end="url(#power-arrow)"/>
+      <circle class="junction" cx="1295.5" cy="1033" r="2.6"/>
+      <text x="945" y="1021" class="strong">5 V &amp; common GND</text>
+    </g>
+
+    <g id="i2s-and-speaker">
+      <rect x="852" y="1086" width="150" height="91" class="mcu"/>
+      <rect x="1218" y="1086" width="155" height="91" class="module"/>
+      <rect x="1510" y="1086" width="112" height="91" class="module"/>
+      <g text-anchor="middle">
+        <text x="927" y="1129" class="mcu-label">ESP32-S3</text>
+        <text x="927" y="1149" class="note">N16R8</text>
+        <text x="1295.5" y="1129" class="strong">MAX98357A</text>
+        <text x="1295.5" y="1149" class="note">I2S Amplifier</text>
+        <text x="1566" y="1119" class="strong">Speaker</text>
+        <text x="1566" y="1139" class="note">1 W · 7 Ω</text>
+        <text x="1566" y="1159" class="micro">No GND</text>
+      </g>
+      <g id="i2s-bus">
+        <path class="i2s" data-gpio="16" data-signal="BCLK" d="M1002 1112 H1218"/>
+        <path class="i2s" data-gpio="17" data-signal="LRC/WS" d="M1002 1137 H1218"/>
+        <path class="i2s" data-gpio="18" data-signal="DOUT/DIN" d="M1002 1162 H1218"/>
+        <text x="1110" y="1107" class="note" text-anchor="middle">GPIO 16 → BCLK</text>
+        <text x="1110" y="1132" class="note" text-anchor="middle">GPIO 17 → LRC / WS</text>
+        <text x="1110" y="1157" class="note" text-anchor="middle">GPIO 18 → DIN</text>
+      </g>
+      <g id="differential-output">
+        <path class="audio" data-signal="SPK+" d="M1373 1118 H1510"/>
+        <path class="audio" data-signal="SPK−" d="M1373 1147 H1510"/>
+        <text x="1441.5" y="1113" class="note" text-anchor="middle">SPK+</text>
+        <text x="1441.5" y="1142" class="note" text-anchor="middle">SPK−</text>
+      </g>
+    </g>
+  </g>
+
+  <text x="38" y="1248" class="note">Layout based on prototype photographs · simplified wiring · drawing not to scale</text>
+  <g id="legend">
+    <text x="935" y="1248" class="strong">Legend</text>
+    <path d="M1015 1243 H1052" class="power"/><text x="1062" y="1248" class="note">Power supply</text>
+    <path d="M1177 1239 H1214 M1177 1243 H1214 M1177 1247 H1214" class="i2s"/><text x="1224" y="1248" class="note">I2S bus</text>
+    <path d="M1308 1243 H1345" class="touch"/><text x="1355" y="1248" class="note">Capacitive channels</text>
+  </g>
+</svg>

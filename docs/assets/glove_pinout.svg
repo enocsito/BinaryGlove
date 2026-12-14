@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 744 528" width="1116" height="792" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BinaryGlove right-hand glove pinout and MAX98357A I2S amplifier wiring">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .hand-fill { fill: #141923; stroke: #9aa4b2; stroke-opacity: 0.42; stroke-width: 2; }
+      .card-box { fill: #141923; stroke: #2a3345; stroke-width: 1.5; }
+      .sub-box { fill: #1b2230; stroke: #2a3345; stroke-width: 1.2; }
+      .txt-main { fill: #f2f5f9; }
+      .txt-muted { fill: #9aa4b2; }
+      .wire-i2s { fill: none; stroke: #f4729d; stroke-width: 2; stroke-dasharray: 5 3; }
+
+      .pad-pred-bg { fill: #b57cf8; fill-opacity: 0.16; stroke: #b57cf8; stroke-width: 1.5; }
+      .pad-pred-tx { fill: #b57cf8; }
+
+      .pad-ctrl-bg { fill: #f5b942; fill-opacity: 0.16; stroke: #f5b942; stroke-width: 1.5; }
+      .pad-ctrl-tx { fill: #f5b942; }
+
+      .pad-b13-bg  { fill: #4f86f7; fill-opacity: 0.16; stroke: #4f86f7; stroke-width: 1.5; }
+      .pad-b13-tx  { fill: #4f86f7; }
+
+      .pad-b46-bg  { fill: #2dd4bf; fill-opacity: 0.16; stroke: #2dd4bf; stroke-width: 1.5; }
+      .pad-b46-tx  { fill: #2dd4bf; }
+
+      .pad-i2s-bg  { fill: #f4729d; fill-opacity: 0.16; stroke: #f4729d; stroke-width: 1.3; }
+      .pad-i2s-tx  { fill: #f4729d; }
+
+      .pad-pwr-bg  { fill: #f05a65; fill-opacity: 0.15; stroke: #f05a65; stroke-width: 1.2; }
+      .pad-pwr-tx  { fill: #f05a65; }
+
+      .pad-gnd-bg  { fill: #1e2534; stroke: #2a3345; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect width="744" height="528" rx="14" fill="#0d1016"/>
+
+  <g transform="translate(16, 16)">
+    <!-- TOP GROUP LABELS & BRAILLE BRACKET -->
+    <text x="55" y="96" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="pad-pred-tx">PINKY</text>
+    <text x="55" y="82" text-anchor="middle" font-size="9.5" class="txt-muted">Predictor</text>
+
+    <text x="151" y="62" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="txt-main">RING</text>
+    <text x="151" y="48" text-anchor="middle" font-size="9.5" class="txt-muted">Row 3 (horiz.)</text>
+
+    <path d="M 115 26 L 115 18 L 382 18 L 382 26" fill="none" stroke="#4f86f7" stroke-width="1.4" stroke-opacity="0.75"/>
+    <text x="248" y="13" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.05em" class="txt-main">HORIZONTAL LAYOUT (FINGERS LEFT: 1–3 | 4–6 | CTRL)</text>
+
+    <text x="247" y="46" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="txt-main">MIDDLE</text>
+    <text x="247" y="34" text-anchor="middle" font-size="9" class="txt-muted">Row 2</text>
+    <text x="343" y="62" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="txt-main">INDEX</text>
+    <text x="343" y="48" text-anchor="middle" font-size="9.5" class="txt-muted">Row 1 (top)</text>
+
+    <!-- RIGHT HAND SILHOUETTE (PALM FACING VIEWER) -->
+    <path class="hand-fill" d="
+      M 12 315
+      L 12 138 A 43 32 0 0 1 98 138 L 98 300
+      L 108 300
+      L 108 104 A 43 32 0 0 1 194 104 L 194 295
+      L 204 295
+      L 204 88 A 43 32 0 0 1 290 88 L 290 295
+      L 300 295
+      L 300 104 A 43 32 0 0 1 386 104 L 386 296
+      C 394 278, 410 246, 424 234
+      C 438 222, 454 232, 449 256
+      C 444 282, 424 326, 400 364
+      C 380 396, 360 426, 336 446
+      L 332 482
+      L 66 482
+      L 62 446
+      C 26 422, 12 376, 12 315 Z
+    "/>
+
+    <line x1="20" y1="306" x2="378" y2="306" stroke="#2a3345" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.7"/>
+
+    <!-- Thumb annotation -->
+    <g transform="translate(423, 294) rotate(-63)">
+      <text x="0" y="-4" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.08em" class="txt-main">THUMB</text>
+      <text x="0" y="9" text-anchor="middle" font-size="8.5" class="txt-muted">(touches pads)</text>
+    </g>
+
+    <!-- PINKY PADS (P0, P1, P2 -> GPIO 12, 13, 14) -->
+    <g>
+      <rect x="19" y="124" width="72" height="50" rx="8" class="pad-pred-bg"/>
+      <text x="55" y="143" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 12</text>
+      <text x="55" y="157" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-pred-tx">P0 · Suggest</text>
+      <text x="55" y="168" text-anchor="middle" font-size="8.5" class="txt-muted">/ cycle Top-3</text>
+
+      <rect x="19" y="182" width="72" height="50" rx="8" class="pad-pred-bg"/>
+      <text x="55" y="201" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 13</text>
+      <text x="55" y="215" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-pred-tx">P1 · Accept</text>
+      <text x="55" y="226" text-anchor="middle" font-size="8.5" class="txt-muted">suggestion</text>
+
+      <rect x="19" y="240" width="72" height="50" rx="8" class="pad-pred-bg"/>
+      <text x="55" y="259" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 14</text>
+      <text x="55" y="273" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-pred-tx">P2 · Dismiss</text>
+      <text x="55" y="284" text-anchor="middle" font-size="8.5" class="txt-muted">/ reread line</text>
+    </g>
+
+    <!-- RING PADS (GPIO 9, 10, 11) -->
+    <g>
+      <rect x="115" y="96" width="72" height="56" rx="8" class="pad-b13-bg"/>
+      <text x="151" y="117" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 9</text>
+      <text x="151" y="132" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-b13-tx">P8 · Dot 3</text>
+      <circle cx="151" cy="143" r="3.5" class="pad-b13-tx"/>
+
+      <rect x="115" y="162" width="72" height="56" rx="8" class="pad-b46-bg"/>
+      <text x="151" y="183" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 10</text>
+      <text x="151" y="198" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-b46-tx">P11 · Dot 6</text>
+      <circle cx="151" cy="209" r="3.5" class="pad-b46-tx"/>
+
+      <rect x="115" y="228" width="72" height="56" rx="8" class="pad-ctrl-bg"/>
+      <text x="151" y="249" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 11</text>
+      <text x="151" y="264" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-ctrl-tx">P5 · Edit</text>
+      <text x="151" y="276" text-anchor="middle" font-size="8.5" class="txt-muted">/ Enter</text>
+    </g>
+
+    <!-- MIDDLE PADS (GPIO 5, 6, 7) -->
+    <g>
+      <rect x="211" y="82" width="72" height="56" rx="8" class="pad-b13-bg"/>
+      <text x="247" y="103" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 5</text>
+      <text x="247" y="118" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-b13-tx">P7 · Dot 2</text>
+      <circle cx="247" cy="129" r="3.5" class="pad-b13-tx"/>
+
+      <rect x="211" y="148" width="72" height="56" rx="8" class="pad-b46-bg"/>
+      <text x="247" y="169" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 6</text>
+      <text x="247" y="184" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-b46-tx">P10 · Dot 5</text>
+      <circle cx="247" cy="195" r="3.5" class="pad-b46-tx"/>
+
+      <rect x="211" y="214" width="72" height="56" rx="8" class="pad-ctrl-bg"/>
+      <text x="247" y="235" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 7</text>
+      <text x="247" y="250" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-ctrl-tx">P4 · Digit</text>
+      <text x="247" y="262" text-anchor="middle" font-size="8.5" class="txt-muted">/ Backspace</text>
+    </g>
+
+    <!-- INDEX PADS (GPIO 1, 2, 4) -->
+    <g>
+      <rect x="307" y="96" width="72" height="56" rx="8" class="pad-b13-bg"/>
+      <text x="343" y="117" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 1</text>
+      <text x="343" y="132" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-b13-tx">P6 · Dot 1</text>
+      <circle cx="343" cy="143" r="3.5" class="pad-b13-tx"/>
+
+      <rect x="307" y="162" width="72" height="56" rx="8" class="pad-b46-bg"/>
+      <text x="343" y="183" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 2</text>
+      <text x="343" y="198" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-b46-tx">P9 · Dot 4</text>
+      <circle cx="343" cy="209" r="3.5" class="pad-b46-tx"/>
+
+      <rect x="307" y="228" width="72" height="56" rx="8" class="pad-ctrl-bg"/>
+      <text x="343" y="249" text-anchor="middle" font-size="12" font-weight="700" class="mono txt-main">GPIO 4</text>
+      <text x="343" y="264" text-anchor="middle" font-size="9.5" font-weight="600" class="pad-ctrl-tx">P3 · Letter</text>
+      <text x="343" y="276" text-anchor="middle" font-size="8.5" class="txt-muted">/ Space</text>
+    </g>
+
+    <!-- PALM ESP32-S3 MODULE -->
+    <rect x="64" y="328" width="270" height="90" rx="10" class="sub-box"/>
+    <text x="199" y="351" text-anchor="middle" font-size="13" font-weight="700" class="mono txt-main">ESP32-S3 N16R8</text>
+    <text x="199" y="369" text-anchor="middle" font-size="10.5" class="txt-muted">Right hand palm · front view</text>
+    <text x="199" y="387" text-anchor="middle" font-size="10" class="txt-muted">12 touch inputs (adaptive, no finger GND)</text>
+    <text x="199" y="405" text-anchor="middle" font-size="9.5" font-weight="600" class="mono txt-main">← Right to left: 1,2,4 → 5,6,7 → 9,10,11 → 12,13,14</text>
+
+    <!-- Wrist label -->
+    <text x="199" y="450" text-anchor="middle" font-size="9.2" class="txt-muted">Caps Lock: Dots 4 + 6 (GPIO 2 &amp; 10) + GPIO 4</text>
+    <text x="199" y="466" text-anchor="middle" font-size="9.2" class="txt-muted">Recalibrate sensors: hold GPIO 12 + 14 (3 s)</text>
+
+    <!-- Bus connector cleanly outside thumb silhouette -->
+    <path d="M 334 388 L 464 388 L 464 178 L 480 178" class="wire-i2s"/>
+    <circle cx="334" cy="388" r="4" fill="#f4729d"/>
+    <circle cx="480" cy="178" r="4" fill="#f4729d"/>
+    <rect x="408" y="377" width="44" height="22" rx="6" fill="#141923" stroke="#f4729d" stroke-width="1.3"/>
+    <text x="430" y="391.5" text-anchor="middle" font-size="9.5" font-weight="700" class="mono pad-i2s-tx">I2S</text>
+
+    <!-- RIGHT PANEL: MAX98357A AMPLIFIER -->
+    <rect x="480" y="34" width="224" height="304" rx="12" class="card-box"/>
+    <text x="592" y="59" text-anchor="middle" font-size="13" font-weight="700" class="txt-main">MAX98357A Amplifier</text>
+    <text x="592" y="75" text-anchor="middle" font-size="10" class="txt-muted">I2S Speech Output · eSpeak NG</text>
+    <line x1="496" y1="86" x2="688" y2="86" stroke="#2a3345" stroke-width="1"/>
+
+    <text x="534" y="104" text-anchor="middle" font-size="9.5" font-weight="700" class="txt-muted">ESP32-S3</text>
+    <text x="646" y="104" text-anchor="middle" font-size="9.5" font-weight="700" class="txt-muted">MAX98357A</text>
+
+    <rect x="496" y="114" width="76" height="26" rx="6" class="pad-i2s-bg"/>
+    <text x="534" y="131" text-anchor="middle" font-size="11" font-weight="700" class="mono txt-main">GPIO 16</text>
+    <line x1="572" y1="127" x2="604" y2="127" stroke="#f4729d" stroke-width="1.8"/>
+    <polygon points="604,123 610,127 604,131" fill="#f4729d"/>
+    <text x="616" y="131" font-size="11" font-weight="700" class="mono txt-main">BCLK</text>
+
+    <rect x="496" y="148" width="76" height="26" rx="6" class="pad-i2s-bg"/>
+    <text x="534" y="165" text-anchor="middle" font-size="11" font-weight="700" class="mono txt-main">GPIO 17</text>
+    <line x1="572" y1="161" x2="604" y2="161" stroke="#f4729d" stroke-width="1.8"/>
+    <polygon points="604,157 610,161 604,165" fill="#f4729d"/>
+    <text x="616" y="165" font-size="11" font-weight="700" class="mono txt-main">LRC / WS</text>
+
+    <rect x="496" y="182" width="76" height="26" rx="6" class="pad-i2s-bg"/>
+    <text x="534" y="199" text-anchor="middle" font-size="11" font-weight="700" class="mono txt-main">GPIO 18</text>
+    <line x1="572" y1="195" x2="604" y2="195" stroke="#f4729d" stroke-width="1.8"/>
+    <polygon points="604,191 610,195 604,199" fill="#f4729d"/>
+    <text x="616" y="199" font-size="11" font-weight="700" class="mono txt-main">DIN</text>
+
+    <rect x="496" y="216" width="76" height="26" rx="6" class="pad-pwr-bg"/>
+    <text x="534" y="233" text-anchor="middle" font-size="10.5" font-weight="700" class="mono pad-pwr-tx">5V / 3.3V</text>
+    <line x1="572" y1="229" x2="604" y2="229" stroke="#f05a65" stroke-width="1.6"/>
+    <polygon points="604,225 610,229 604,233" fill="#f05a65"/>
+    <text x="616" y="233" font-size="11" font-weight="700" class="mono txt-main">VIN</text>
+
+    <rect x="496" y="250" width="76" height="26" rx="6" class="pad-gnd-bg"/>
+    <text x="534" y="267" text-anchor="middle" font-size="11" font-weight="700" class="mono txt-muted">GND</text>
+    <line x1="572" y1="263" x2="604" y2="263" stroke="#9aa4b2" stroke-width="1.6"/>
+    <polygon points="604,259 610,263 604,267" fill="#9aa4b2"/>
+    <text x="616" y="267" font-size="11" font-weight="700" class="mono txt-muted">Common GND</text>
+
+    <line x1="496" y1="288" x2="688" y2="288" stroke="#2a3345" stroke-width="1"/>
+    <g transform="translate(496, 297)">
+      <rect x="0" y="0" width="192" height="30" rx="7" class="sub-box"/>
+      <path d="M 12 11 L 17 11 L 23 6 L 23 24 L 17 19 L 12 19 Z" fill="#f4729d"/>
+      <path d="M 27 10 A 6 6 0 0 1 27 20" fill="none" stroke="#f4729d" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="38" y="14" font-size="10.5" font-weight="700" class="mono txt-main">SPK+ / SPK−</text>
+      <text x="38" y="25" font-size="9" class="txt-muted">Direct to speaker (no GND)</text>
+    </g>
+
+    <!-- RIGHT PANEL: LEGEND -->
+    <rect x="480" y="352" width="224" height="130" rx="12" class="card-box"/>
+    <text x="496" y="374" font-size="11" font-weight="700" class="txt-main">Quick Guide (horizontal use)</text>
+
+    <rect x="496" y="385" width="12" height="12" rx="3" class="pad-b13-bg"/>
+    <text x="515" y="395" font-size="10.5" class="txt-main">Tips · Braille 1, 2, 3 <tspan class="mono txt-muted">(1, 5, 9)</tspan></text>
+
+    <rect x="496" y="407" width="12" height="12" rx="3" class="pad-b46-bg"/>
+    <text x="515" y="417" font-size="10.5" class="txt-main">Middle · Braille 4, 5, 6 <tspan class="mono txt-muted">(2, 6, 10)</tspan></text>
+
+    <rect x="496" y="429" width="12" height="12" rx="3" class="pad-ctrl-bg"/>
+    <text x="515" y="439" font-size="10.5" class="txt-main">Base · Typing <tspan class="mono txt-muted">(4, 7, 11)</tspan></text>
+
+    <rect x="496" y="451" width="12" height="12" rx="3" class="pad-pred-bg"/>
+    <text x="515" y="461" font-size="10.5" class="txt-main">Pinky · Predictor <tspan class="mono txt-muted">(12, 13, 14)</tspan></text>
+  </g>
+</svg>

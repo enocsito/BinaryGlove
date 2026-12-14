@@ -1,25 +1,25 @@
-# Créditos, fuentes de datos y bibliotecas
+# Credits, Data Sources & Open-Source Libraries
 
-## Proyecto base e inspiración
+## Original Project & Inspiration
 
-- **[Gloveraille](https://github.com/NaitMalekYoussef/Gloveraille)** — creado por **Youssef Nait Malek** ([`@NaitMalekYoussef`](https://github.com/NaitMalekYoussef)).
-  BinaryGlove toma como punto de partida la arquitectura conceptual del guante Braille Bluetooth de Gloveraille y su decodificación base de celdas Braille sobre ESP32, extendiéndolo con:
-  - Migración a **ESP32-S3 N16R8** con sensado táctil capacitivo adaptativo en 12 canales (sin retorno GND en los dedos).
-  - Soporte completo para **Braille en español** (`ñ`, `áéíóúü`, Bloq Mayús, puntuación inteligente y borrado continuo).
-  - **Predictor neuronal TinyML (`int8`)** con aprendizaje personalizado local en **SPIFFS** y tolerancia asimétrica a tildes.
-  - **Síntesis de voz offline en español** mediante **I2S (`MAX98357A`)** + **eSpeak NG** con parche `wctype` para el bloque Latin-1.
+- **[Gloveraille](https://github.com/NaitMalekYoussef/Gloveraille)** — created by **Youssef Nait Malek** ([`@NaitMalekYoussef`](https://github.com/NaitMalekYoussef)).
+  BinaryGlove builds upon the conceptual architecture of Gloveraille's open-source DIY Braille Bluetooth glove and its foundational Braille cell decoding on ESP32, extending it with:
+  - Migration to **ESP32-S3 N16R8** with adaptive 12-channel capacitive touch sensing (no finger GND return).
+  - Full **Spanish Braille** support (`ñ`, `áéíóúü`, Caps Lock, smart punctuation, and continuous backspace).
+  - **On-device TinyML (`int8`) neural word prediction** with persistent personal learning in **SPIFFS** and asymmetric accent tolerance.
+  - **Offline Spanish speech synthesis** over **I2S (`MAX98357A`)** + **eSpeak NG** with a Newlib Latin-1 `wctype` patch.
 
-## Datos utilizados para entrenar el modelo TinyML
+## Training Datasets
 
-- **[wordfreq 3.1.1](https://github.com/rspeer/wordfreq)**, de Robyn Speer y colaboradores.
-  Utilizado para seleccionar el vocabulario base de 5 000 palabras en español (filtrando anglicismos, nombres artificiales de prueba y errores frecuentes sin tilde). Los datos de frecuencia se redistribuyen bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Las atribuciones originales se detallan en el [README de wordfreq](https://github.com/rspeer/wordfreq#license), e incluyen [Google Books Ngram Viewer](https://books.google.com/ngrams), [Leeds Internet Corpus](http://corpus.leeds.ac.uk/list.html), [Wikipedia](https://www.wikipedia.org/), [ParaCrawl](https://paracrawl.eu/), [OpenSubtitles](https://www.opensubtitles.org/) vía OPUS y los repertorios [SUBTLEX](https://crr.ugent.be/programs-data/subtitle-frequencies) de Marc Brysbaert y colaboradores.
-- **[Tatoeba](https://tatoeba.org/en/downloads)**, corpus de oraciones en español aportadas por sus colaboradores ([exportación detallada en español](https://downloads.tatoeba.org/exports/per_language/spa/spa_sentences_detailed.tsv.bz2)), publicado bajo licencia [CC BY 2.0 Francia](https://creativecommons.org/licenses/by/2.0/fr/).
-  El script [`training/generar_modelo.py`](training/generar_modelo.py) filtra el corpus, entrena la red neuronal probabilística de lenguaje (NPLM de 3 palabras de contexto con *weight tying*) en PyTorch y exporta los pesos cuantizados a `int8` en [`firmware/BinaryGlove/modelo_es.h`](firmware/BinaryGlove/modelo_es.h), registrando en su cabecera la huella SHA-256 de la exportación utilizada y las métricas de evaluación.
+- **[wordfreq 3.1.1](https://github.com/rspeer/wordfreq)**, by Robyn Speer and contributors.
+  Used to select the 5,000-word Spanish base vocabulary (filtering anglicisms, synthetic test names, and common unaccented typos). Frequency data is redistributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original attributions are listed in the [wordfreq README](https://github.com/rspeer/wordfreq#license), including [Google Books Ngram Viewer](https://books.google.com/ngrams), the [Leeds Internet Corpus](http://corpus.leeds.ac.uk/list.html), [Wikipedia](https://www.wikipedia.org/), [ParaCrawl](https://paracrawl.eu/), [OpenSubtitles](https://www.opensubtitles.org/) via OPUS, and the [SUBTLEX](https://crr.ugent.be/programs-data/subtitle-frequencies) datasets by Marc Brysbaert et al.
+- **[Tatoeba](https://tatoeba.org/en/downloads)**, Spanish sentences contributed by the Tatoeba community ([Spanish detailed export](https://downloads.tatoeba.org/exports/per_language/spa/spa_sentences_detailed.tsv.bz2)), licensed under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/).
+  [`training/generar_modelo.py`](training/generar_modelo.py) cleans the corpus, trains the 3-word-context Neural Probabilistic Language Model (NPLM with weight tying) in PyTorch, and exports `int8`-quantized weights to [`firmware/BinaryGlove/modelo_es.h`](firmware/BinaryGlove/modelo_es.h), embedding the dataset SHA-256 hash and test metrics in the generated header.
 
-## Bibliotecas y frameworks
+## Libraries & Frameworks
 
-- **[arduino-esp32](https://github.com/espressif/arduino-esp32)** (Espressif Systems `3.3.12`) — incluye `SPIFFS` para persistencia del perfil personal en Flash.
-- **[HijelHID_BLEKeyboard](https://github.com/HijelHub/HijelHID_BLEKeyboard)** (`0.6.0`) — perfil de teclado Bluetooth LE HID.
-- **[NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino)** (`2.5.2`) — pila Bluetooth Low Energy ligera.
-- **[BackgroundAudio](https://github.com/earlephilhower/BackgroundAudio)** (`1.4.4`) — reproducción I2S no bloqueante integrada con **[eSpeak NG](https://github.com/espeak-ng/espeak-ng)**.
-- **[PyTorch](https://pytorch.org/)** — entrenamiento y cuantización offline del modelo neuronal.
+- **[arduino-esp32](https://github.com/espressif/arduino-esp32)** (Espressif Systems `3.3.12`) — includes `SPIFFS` for persisting the personal learning profile in Flash.
+- **[HijelHID_BLEKeyboard](https://github.com/HijelHub/HijelHID_BLEKeyboard)** (`0.6.0`) — Bluetooth Low Energy HID keyboard profile.
+- **[NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino)** (`2.5.2`) — lightweight BLE stack for ESP32.
+- **[BackgroundAudio](https://github.com/earlephilhower/BackgroundAudio)** (`1.4.4`) — non-blocking I2S playback integrated with **[eSpeak NG](https://github.com/espeak-ng/espeak-ng)**.
+- **[PyTorch](https://pytorch.org/)** — offline training and quantization pipeline.

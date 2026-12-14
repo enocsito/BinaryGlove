@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">BinaryGlove — System Block Diagram</title>
+  <desc id="desc">Four stages: autonomous power supply, 12-channel capacitive touch input, ESP32-S3 processing, and I2S audio output. The ESP32-S3 and MAX98357A share 5 V and common GND. The speaker is connected differentially between SPK+ and SPK−.</desc>
+  <defs>
+    <style>
+      text { fill:#111827; font-family:Helvetica,Arial,sans-serif; }
+      .title { font-size:28px; font-weight:700; }
+      .section { fill:#1E3A5F; font-size:14px; font-weight:700; letter-spacing:.65px; }
+      .name,.mcu-title { font-size:16px; font-weight:700; }
+      .mcu-title { fill:#1E3A5F; font-size:19px; }
+      .group-title { font-size:13px; font-weight:700; }
+      .detail { font-size:13px; }
+      .edge { font-size:12px; }
+      .stage { fill:none; stroke:#94A3B8; stroke-width:1.2; stroke-dasharray:5 4; }
+      .box,.card,.mcu { fill:#F8FAFC; stroke:#111827; stroke-width:1.2; }
+      .card { fill:#FFFFFF; }
+      .mcu { stroke:#1E3A5F; }
+      .power,.signal,.touch,.rule { fill:none; stroke:#111827; stroke-width:1.2; }
+      .power { stroke-width:2; }
+      .touch { stroke-dasharray:5 4; }
+      .rule { stroke:#94A3B8; }
+    </style>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" viewBox="0 0 7 7" refX="7" refY="3.5" orient="auto-start-reverse">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="680" fill="#FFFFFF"/>
+  <text x="24" y="40" class="title" text-anchor="start">BinaryGlove — System Block Diagram</text>
+  <text x="1180" y="38" class="detail" text-anchor="end">Hardware &amp; Firmware Architecture</text>
+  <rect x="24" y="58" width="890" height="108" rx="2" class="stage"/>
+  <text x="38" y="76" class="section" text-anchor="start">1  AUTONOMOUS POWER SUPPLY</text>
+  <rect x="24" y="203" width="256" height="387" rx="2" class="stage"/>
+  <text x="38" y="221" class="section" text-anchor="start">2  CAPACITIVE TOUCH INPUT</text>
+  <rect x="317" y="203" width="603" height="387" rx="2" class="stage"/>
+  <text x="331" y="221" class="section" text-anchor="start">3  PROCESSING &amp; CONTROL</text>
+  <rect x="948" y="278" width="232" height="312" rx="2" class="stage"/>
+  <text x="962" y="296" class="section" text-anchor="start">4  AUDIO OUTPUT</text>
+  <path d="M192.0 114.0 L305.0 114.0" class="power" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="248.5" y="103" class="edge" text-anchor="middle">Charge / discharge</text>
+  <path d="M459.0 114.0 L531.0 114.0" class="power" marker-end="url(#arrow)"/>
+  <path d="M685.0 114.0 L736.0 114.0" class="power" marker-end="url(#arrow)"/>
+  <path d="M816.0 146.0 L816.0 227.0" class="power" marker-end="url(#arrow)"/>
+  <path d="M896.0 114.0 L1144 114 L1144 338" class="power" marker-end="url(#arrow)"/>
+  <text x="1134" y="229" class="edge" text-anchor="end">5 V &amp; common GND</text>
+  <path d="M263 372 L335.0 372.0" class="touch" marker-end="url(#arrow)"/>
+  <text x="297" y="361" class="edge" text-anchor="middle">12 channels</text>
+  <path d="M422.0 406.0 L422.0 502.0" class="signal" marker-end="url(#arrow)"/>
+  <path d="M436.0 406.0 L436.0 478.0 L714.0 478.0 L714.0 502.0" class="signal" marker-end="url(#arrow)"/>
+  <path d="M523.0 536.0 L627.0 536.0" class="signal" marker-end="url(#arrow)"/>
+  <path d="M728.0 502.0 L728.0 406.0" class="signal" marker-end="url(#arrow)"/>
+  <path d="M815.0 372.0 L966.0 372.0" class="signal" marker-end="url(#arrow)"/>
+  <path d="M1027 406 L1027 502" class="signal" marker-end="url(#arrow)"/>
+  <text x="1035" y="455" class="edge" text-anchor="start">SPK+</text>
+  <path d="M1101 406 L1101 502" class="signal" marker-end="url(#arrow)"/>
+  <text x="1109" y="455" class="edge" text-anchor="start">SPK−</text>
+  <text x="783.4" y="189.5" class="edge" text-anchor="middle">5 V &amp; GND</text>
+  <text x="412" y="457.0" class="edge" text-anchor="end">Dots &amp; controls</text>
+  <text x="575.0" y="468.0" class="edge" text-anchor="middle">Pinky commands</text>
+  <text x="575.0" y="526.0" class="edge" text-anchor="middle">Text editing</text>
+  <text x="720" y="457.0" class="edge" text-anchor="end">Speech text</text>
+  <text x="890.5" y="362.0" class="edge" text-anchor="middle">I2S · GPIO 16–18</text>
+  <rect x="42.0" y="82.0" width="150.0" height="64.0" rx="2" class="box"/>
+  <text x="117.0" y="111.0" class="name" text-anchor="middle">18650 Battery</text>
+  <text x="117.0" y="131.0" class="detail" text-anchor="middle">Li-ion · 3.7 V nominal</text>
+  <rect x="305.0" y="82.0" width="154.0" height="64.0" rx="2" class="box"/>
+  <text x="382.0" y="111.0" class="name" text-anchor="middle">TP4056 · USB-C</text>
+  <text x="382.0" y="131.0" class="detail" text-anchor="middle">Charging &amp; protection</text>
+  <rect x="531.0" y="82.0" width="154.0" height="64.0" rx="2" class="box"/>
+  <text x="608.0" y="111.0" class="name" text-anchor="middle">Power Switch</text>
+  <text x="608.0" y="131.0" class="detail" text-anchor="middle">Slide ON / OFF</text>
+  <rect x="736.0" y="82.0" width="160.0" height="64.0" rx="2" class="box"/>
+  <text x="816.0" y="111.0" class="name" text-anchor="middle">MT3608</text>
+  <text x="816.0" y="131.0" class="detail" text-anchor="middle">DC-DC boost to 5 V</text>
+  <rect x="730.0" y="227.0" width="172.0" height="58.0" rx="2" class="mcu"/>
+  <text x="816.0" y="253.0" class="mcu-title" text-anchor="middle">ESP32-S3</text>
+  <text x="816.0" y="273.0" class="detail" text-anchor="middle">DevKit N16R8 (5 V input)</text>
+  <rect x="335.0" y="338.0" width="188.0" height="68.0" rx="2" class="box"/>
+  <text x="429.0" y="364.0" class="name" text-anchor="middle">Touch Sensing</text>
+  <text x="429.0" y="381.0" class="detail" text-anchor="middle">3-sample median filter</text>
+  <text x="429.0" y="397.0" class="detail" text-anchor="middle">Hysteresis · 25 ms debounce</text>
+  <rect x="335.0" y="502.0" width="188.0" height="68.0" rx="2" class="box"/>
+  <text x="429.0" y="533.0" class="name" text-anchor="middle">Braille Decoder</text>
+  <text x="429.0" y="553.0" class="detail" text-anchor="middle">Letters, digits &amp; symbols</text>
+  <rect x="627.0" y="502.0" width="188.0" height="68.0" rx="2" class="box"/>
+  <text x="721.0" y="528" class="name" text-anchor="middle">Editing &amp; Prediction</text>
+  <text x="721.0" y="545" class="detail" text-anchor="middle">TinyML int8 · BLE HID</text>
+  <text x="721.0" y="561" class="detail" text-anchor="middle">SPIFFS user profile</text>
+  <rect x="627.0" y="338.0" width="188.0" height="68.0" rx="2" class="box"/>
+  <text x="721.0" y="364.0" class="name" text-anchor="middle">Speech Synthesis</text>
+  <text x="721.0" y="381.0" class="detail" text-anchor="middle">Offline eSpeak NG (es)</text>
+  <text x="721.0" y="397.0" class="detail" text-anchor="middle">Suggestions, echo &amp; alerts</text>
+  <rect x="966.0" y="338.0" width="196.0" height="68.0" rx="2" class="box"/>
+  <text x="1064.0" y="364.0" class="name" text-anchor="middle">MAX98357A</text>
+  <text x="1064.0" y="381.0" class="edge" text-anchor="middle">I2S Class-D Amplifier</text>
+  <text x="1064.0" y="397.0" class="edge" text-anchor="middle">16 BCLK · 17 LRC/WS · 18 DIN</text>
+  <rect x="966.0" y="502.0" width="196.0" height="68.0" rx="2" class="box"/>
+  <text x="1064.0" y="533.0" class="name" text-anchor="middle">Speaker 4–8 Ω</text>
+  <text x="1064.0" y="553.0" class="detail" text-anchor="middle">Differential output, no GND</text>
+  <rect x="41" y="241" width="222" height="328" rx="2" class="card"/>
+  <text x="52" y="265" class="name" text-anchor="start">Right-Hand Glove</text>
+  <text x="52" y="286" class="detail" text-anchor="start">Bare thumb · 12 touch pads</text>
+  <path d="M52 299 L251 299" class="rule"/>
+  <path d="M52 375 L251 375" class="rule"/>
+  <path d="M52 462 L251 462" class="rule"/>
+  <text x="52" y="319" class="group-title" text-anchor="start">Braille · index, middle &amp; ring</text>
+  <text x="52" y="340" class="detail" text-anchor="start">Dots 1–3 · GPIO 1, 5, 9</text>
+  <text x="52" y="360" class="detail" text-anchor="start">Dots 4–6 · GPIO 2, 6, 10</text>
+  <text x="52" y="394" class="group-title" text-anchor="start">Typing · finger bases</text>
+  <text x="52" y="415" class="detail" text-anchor="start">GPIO 4 · Confirm letter / space</text>
+  <text x="52" y="433" class="detail" text-anchor="start">GPIO 7 · Confirm digit / delete</text>
+  <text x="52" y="451" class="detail" text-anchor="start">GPIO 11 · Edit pattern / Enter</text>
+  <text x="52" y="482" class="group-title" text-anchor="start">Prediction &amp; voice · pinky</text>
+  <text x="52" y="503" class="edge" text-anchor="start">GPIO 12 · Request / cycle Top-3</text>
+  <text x="52" y="522" class="edge" text-anchor="start">GPIO 13 · Accept suggestion</text>
+  <text x="52" y="541" class="edge" text-anchor="start">GPIO 14 · Dismiss / mute / reread</text>
+  <path d="M24 615 L1180 615" class="rule"/>
+  <text x="606" y="650" class="group-title" text-anchor="start">Legend</text>
+  <path d="M675 646 L706 646" class="power"/>
+  <text x="714" y="650" class="detail" text-anchor="start">Power supply</text>
+  <path d="M815 646 L846 646" class="touch"/>
+  <text x="854" y="650" class="detail" text-anchor="start">Touch channels</text>
+  <path d="M973 646 L1004 646" class="signal"/>
+  <text x="1012" y="650" class="detail" text-anchor="start">Data, control &amp; audio</text>
+</svg>

@@ -1,243 +1,241 @@
 <div align="center">
 
+**English** · [Español](README.es.md)
+
 # BinaryGlove
 
-**Guante Braille inteligente con teclado BLE HID, predictor neuronal TinyML (`int8`) y síntesis de voz offline en español para ESP32-S3**
+**Smart Braille wearable keyboard with BLE HID, on-device TinyML (`int8`) word prediction, and offline Spanish speech synthesis on ESP32-S3**
 
-[![MCU](https://img.shields.io/badge/MCU-ESP32--S3%20N16R8-1E3A5F?style=flat-square&logo=espressif&logoColor=white)](#hardware-y-pinout)
-[![TinyML](https://img.shields.io/badge/TinyML-NPLM%20int8%20(403.7%20KB)-0D9488?style=flat-square)](#modelo-neuronal-tinyml-y-resultados)
-[![BLE HID](https://img.shields.io/badge/Conectividad-Bluetooth%20LE%20HID-2563EB?style=flat-square&logo=bluetooth&logoColor=white)](#características-principales)
-[![Audio](https://img.shields.io/badge/Voz%20Offline-I2S%20MAX98357A%20%2B%20eSpeak%20NG-7C3AED?style=flat-square)](#arquitectura-del-sistema)
-[![Base](https://img.shields.io/badge/Basado%20en-Gloveraille-475569?style=flat-square&logo=github)](https://github.com/NaitMalekYoussef/Gloveraille)
+[![MCU](https://img.shields.io/badge/MCU-ESP32--S3%20N16R8-1E3A5F?style=flat-square&logo=espressif&logoColor=white)](#hardware--pinout)
+[![TinyML](https://img.shields.io/badge/TinyML-NPLM%20int8%20(403.7%20KB)-0D9488?style=flat-square)](#tinyml-language-model--benchmarks)
+[![BLE HID](https://img.shields.io/badge/Connectivity-Bluetooth%20LE%20HID-2563EB?style=flat-square&logo=bluetooth&logoColor=white)](#key-features)
+[![Audio](https://img.shields.io/badge/Offline%20TTS-I2S%20MAX98357A%20%2B%20eSpeak%20NG-7C3AED?style=flat-square)](#system-architecture)
+[![Inspired by](https://img.shields.io/badge/Based%20on-Gloveraille-475569?style=flat-square&logo=github)](https://github.com/NaitMalekYoussef/Gloveraille)
 
-[Características](#características-principales) ·
-[Arquitectura](#arquitectura-del-sistema) ·
-[Hardware y Pinout](#hardware-y-pinout) ·
-[TinyML y Resultados](#modelo-neuronal-tinyml-y-resultados) ·
-[Instalación](#instalación-y-carga-del-firmware) ·
-[Créditos](#créditos-y-atribuciones)
+[Features](#key-features) ·
+[Architecture](#system-architecture) ·
+[Hardware & Pinout](#hardware--pinout) ·
+[TinyML & Benchmarks](#tinyml-language-model--benchmarks) ·
+[Installation](#installation--flashing) ·
+[Credits](#credits--acknowledgments)
 
 </div>
 
 ---
 
-## Descripción general
+## Overview
 
-**BinaryGlove** es un guante de tecnología asistiva 100 % autónomo basado en la **ESP32-S3** que permite escribir en **Braille en español** sobre cualquier computadora, tableta o teléfono mediante **Bluetooth Low Energy (BLE HID)** sin instalar software adicional.
+**BinaryGlove** is a 100 % standalone assistive-technology wearable built around the **ESP32-S3** that enables Spanish Braille typing on any PC, tablet, or smartphone over **Bluetooth Low Energy (BLE HID)** without requiring host-side software.
 
-A diferencia de un teclado Braille convencional, todo el procesamiento inteligente ocurre **localmente dentro de la ESP32-S3 sin conexión a internet**:
+Every intelligent capability runs **fully offline on the ESP32-S3**:
 
-- **Predicción y autocompletado neuronal (`TinyML int8`)** con ventana de contexto de 3 palabras y vocabulario limpio de 5 000 palabras en español.
-- **Aprendizaje personalizado persistente en Flash (`SPIFFS`)** que memoriza el vocabulario propio del usuario (incluyendo palabras fuera de vocabulario y bigramas frecuentes).
-- **Retroalimentación por voz offline en español** a través de un amplificador I2S **MAX98357A** y **eSpeak NG** (anuncia sugerencias, eco de palabras y relectura de frase).
-- **Detección táctil capacitiva adaptativa** en 12 canales independientes (el pulgar actúa como selector sin necesidad de retorno a GND en los dedos), estable tanto por USB como con batería Li-ion 18650.
+- **On-device neural word prediction & autocomplete (`TinyML int8`)** using a 3-word context window over a clean 5,000-word Spanish vocabulary.
+- **Persistent on-device personalization (`SPIFFS`)** that learns the user's own vocabulary (including custom bigrams and out-of-vocabulary words).
+- **Offline Spanish voice feedback** via an **I2S MAX98357A** amplifier and **eSpeak NG** (announces suggestions, word echo, and full-line rereading).
+- **Adaptive 12-channel capacitive touch sensing** (bare thumb touches conductive pads with no finger GND return), engineered to stay stable both over USB and on a floating 18650 Li-ion battery with a DC-DC boost converter.
 
-> **Crédito al proyecto original:** BinaryGlove está inspirado y construido sobre la base del proyecto de código abierto **[Gloveraille](https://github.com/NaitMalekYoussef/Gloveraille)** creado por **Youssef Nait Malek** ([`@NaitMalekYoussef`](https://github.com/NaitMalekYoussef)). Consulta la sección de [Créditos y atribuciones](#créditos-y-atribuciones) para más detalles.
+> **Original project credit:** BinaryGlove is inspired by and built upon the open-source **[Gloveraille](https://github.com/NaitMalekYoussef/Gloveraille)** project by **Youssef Nait Malek** ([`@NaitMalekYoussef`](https://github.com/NaitMalekYoussef)). See [Credits & Acknowledgments](#credits--acknowledgments) for details.
 
 ---
 
-## Características principales
+## Key Features
 
-| Módulo | Capacidades |
+| Subsystem | Capabilities |
 |---|---|
-| **Entrada Braille en español** | Alfabeto completo (`a–z`, `ñ`, `áéíóúü`), números (`0–9`), signos de puntuación, **Bloq Mayús**, borrado continuo y puntuación inteligente (elimina espacio sobrante antes de `.,?!:;`). |
-| **Sensado táctil adaptativo** | 12 canales capacitivos con filtro de mediana de 3 muestras, calibración inicial (16 lecturas), histéresis dinámica, antirrebote de `25 ms`, seguimiento lento de línea base y recalibración manual sin PC (`GPIO12 + GPIO14` durante `3 s`). |
-| **Predictor TinyML (`int8`)** | Red neuronal probabilística de lenguaje (NPLM, `375 048` parámetros) cuantizada a `int8` (`403.7 KB` en Flash), tolerancia asimétrica a tildes (autocorrección UTF-8 al aceptar), protección anti-bucles y latencia media de `30.76 ms`. |
-| **Aprendizaje local (SPIFFS)** | Guarda automáticamente en `/perfil_usuario.bin` (con cabecera `"BGLV"` y checksum FNV-1a de 32 bits) unigramas dispersos, hasta `256` bigramas personales (LRU) y `64` palabras OOV (sugeridas tras ≥ 2 usos). |
-| **Voz offline I2S** | Síntesis no bloqueante en español (`voice_es`) con **eSpeak NG** sobre **MAX98357A**, incluyendo parche `wctype` Latin-1 para pronunciar correctamente `áéíóúüñ`, eco de palabra al escribir y relectura de frase actual. |
-| **Teclado BLE HID** | Emparejamiento directo como **`BinaryGlove`** (distribución *Español Latinoamérica*) usando `NimBLE` + `HijelHID_BLEKeyboard`. |
+| **Spanish Braille Input** | Full Spanish alphabet (`a–z`, `ñ`, `áéíóúü`), digits (`0–9`), punctuation, **Caps Lock**, continuous backspace on hold, and smart punctuation (auto-removes trailing space before `.,?!:;`). |
+| **Adaptive Capacitive Touch** | 12 independent touch channels with 3-sample median filtering, boot calibration (16 samples), dynamic hysteresis, `25 ms` debounce, slow idle baseline tracking, and PC-free recalibration (`GPIO12 + GPIO14` held for `3 s`). |
+| **TinyML Predictor (`int8`)** | Neural Probabilistic Language Model (NPLM, `375,048` parameters) quantized to `int8` (`403.7 KB` in Flash), asymmetric accent tolerance (auto-correcting UTF-8 prefix on accept), anti-loop penalties, and `30.76 ms` mean latency. |
+| **On-Device Learning (SPIFFS)** | Persists `/perfil_usuario.bin` (with `"BGLV"` header and 32-bit FNV-1a checksum) storing sparse unigram counts, up to `256` personal bigrams (LRU), and up to `64` out-of-vocabulary (OOV) words (suggested after ≥ 2 uses). |
+| **Offline I2S Speech** | Non-blocking Spanish TTS (`voice_es`) via **eSpeak NG** on **MAX98357A**, including a Newlib Latin-1 `wctype` override for natural pronunciation of `áéíóúüñ`, word echo on commit, and phrase rereading. |
+| **BLE HID Keyboard** | Pairs directly as **`BinaryGlove`** (*Latin American Spanish* host keyboard layout) via `NimBLE` + `HijelHID_BLEKeyboard`. |
 
 ---
 
-## Arquitectura del sistema
+## System Architecture
 
-### Arquitectura general de hardware y firmware
+### Hardware & Firmware Architecture
 
 <p align="center">
-  <img src="docs/assets/arquitectura_sistema.png" alt="Arquitectura del sistema BinaryGlove en ESP32-S3" width="100%">
+  <img src="docs/assets/system_architecture.png" alt="BinaryGlove ESP32-S3 System Architecture" width="100%">
 </p>
 
-### Diagrama de bloques funcionales y alimentación
+### Functional Block Diagram & Power Path
 
 <p align="center">
-  <img src="docs/assets/diagrama_bloques.svg" alt="Diagrama general de bloques de BinaryGlove" width="100%">
+  <img src="docs/assets/block_diagram.svg" alt="BinaryGlove System Block Diagram" width="100%">
 </p>
 
 ---
 
-## Hardware y pinout
+## Hardware & Pinout
 
-### Lista de componentes (BOM)
+### Bill of Materials (BOM)
 
-- **Microcontrolador:** ESP32-S3 DevKit N16R8 (`16 MB` Flash / `8 MB` OPI PSRAM)
-- **Audio I2S:** Amplificador clase D **MAX98357A** + bocina de `4–8 Ω` (`1 W`, conectada entre `SPK+` y `SPK−`, nunca a `GND`)
-- **Alimentación autónoma:** Batería Li-ion **18650** (`3.7 V`) + módulo cargador/protección **TP4056** (USB-C) + interruptor deslizante ON/OFF + elevador DC-DC **MT3608** regulado a `5 V`
-- **Interfaz táctil:** Guante de mano derecha con 12 contactos conductivos (puntas, centros y bases de índice, medio, anular y meñique; pulgar descubierto)
+- **Microcontroller:** ESP32-S3 DevKit N16R8 (`16 MB` Flash / `8 MB` OPI PSRAM)
+- **I2S Audio:** **MAX98357A** Class-D amplifier + `4–8 Ω` (`1 W`) speaker connected differentially between `SPK+` and `SPK−` *(never tie either speaker lead to `GND`)*
+- **Autonomous Power:** **18650** Li-ion cell (`3.7 V`) + **TP4056** USB-C charger/protection board + slide ON/OFF switch + **MT3608** DC-DC boost converter regulated to `5 V`
+- **Wearable Interface:** Right-hand glove fitted with 12 conductive touch pads (tips, middle phalanges, and bases of index, middle, ring, and pinky fingers; bare thumb)
 
-### Mapa visual de pines y conexiones
-
-<p align="center">
-  <img src="docs/assets/pinout_guante.png" alt="Pinout del guante BinaryGlove y amplificador MAX98357A" width="92%">
-</p>
-
-> También disponible como vista vectorial interactiva en [`docs/pinout_guante.html`](docs/pinout_guante.html).
-
-### Plano técnico del prototipo
+### Visual Pinout & Amplifier Wiring
 
 <p align="center">
-  <img src="docs/assets/plano_tecnico_guante.svg" alt="Plano técnico del guante BinaryGlove" width="100%">
+  <img src="docs/assets/glove_pinout.svg" alt="BinaryGlove right-hand pinout and MAX98357A wiring" width="92%">
 </p>
 
-### Tabla de asignación de GPIO
+> Also available as a standalone browser view in [`docs/glove_pinout.html`](docs/glove_pinout.html).
 
-Sosteniendo la mano derecha en horizontal (palma hacia ti, dedos apuntando a la izquierda):
+### Technical Hardware Drawing
 
-| Función | GPIO | Ubicación física |
+<p align="center">
+  <img src="docs/assets/glove_technical_drawing.svg" alt="BinaryGlove Technical Hardware Drawing" width="100%">
+</p>
+
+### GPIO Pin Mapping
+
+Holding the right hand horizontally (palm facing you, fingers pointing left):
+
+| Function | GPIO | Physical Position |
 |---|---:|---|
-| Puntos Braille **1, 2 y 3** | `1`, `5`, `9` | Puntas: índice, medio y anular |
-| Puntos Braille **4, 5 y 6** | `2`, `6`, `10` | Centro: índice, medio y anular |
-| Confirmar letra / Espacio (sin puntos) | `4` | Base del índice |
-| Alternar **Bloq Mayús** | `2` + `10` → `4` | Marcar puntos 4 y 6, luego confirmar |
-| Confirmar número / Borrar (mantener para borrado continuo) | `7` | Base del medio |
-| Editar combinación pendiente / Enter (sin puntos) | `11` | Base del anular |
-| Pedir o recorrer hasta 3 sugerencias | `12` | Punta del meñique |
-| Aceptar sugerencia actual | `13` | Centro del meñique |
-| Descartar sugerencia / Silenciar voz / Releer frase | `14` | Base del meñique |
-| Guardar perfil en SPIFFS y recalibrar sensores (mantener `3 s`) | `12` + `14` | Punta + base del meñique |
-| Bus I2S MAX98357A (`BCLK`, `LRC/WS`, `DIN`) | `16`, `17`, `18` | Salida de audio digital |
+| Braille dots **1, 2, 3** | `1`, `5`, `9` | Tips: index, middle, ring |
+| Braille dots **4, 5, 6** | `2`, `6`, `10` | Middle phalanx: index, middle, ring |
+| Confirm letter / Space (no dots active) | `4` | Base of index finger |
+| Toggle **Caps Lock** | `2` + `10` → `4` | Mark dots 4 & 6, then confirm |
+| Confirm digit / Backspace (hold for repeat) | `7` | Base of middle finger |
+| Edit pending pattern / Enter (no dots active) | `11` | Base of ring finger |
+| Request or cycle up to 3 word suggestions | `12` | Tip of pinky |
+| Accept current suggestion | `13` | Middle of pinky |
+| Dismiss suggestion / Mute TTS / Reread line | `14` | Base of pinky |
+| Save SPIFFS profile & recalibrate sensors (hold `3 s`) | `12` + `14` | Tip + base of pinky |
+| MAX98357A I2S bus (`BCLK`, `LRC/WS`, `DIN`) | `16`, `17`, `18` | Digital audio output |
 
 ---
 
-## Modelo neuronal TinyML y resultados
+## TinyML Language Model & Benchmarks
 
-El predictor embebido en [`firmware/BinaryGlove/modelo_es.h`](firmware/BinaryGlove/modelo_es.h) es una **red neuronal probabilística de lenguaje (NPLM)** entrenada en PyTorch sobre **399 541 oraciones limpias en español de Tatoeba** (`92 %` entrenamiento / `4 %` validación / `4 %` prueba, semilla `42`) y cuantizada simétricamente por fila a **`int8`**:
+The embedded model in [`firmware/BinaryGlove/modelo_es.h`](firmware/BinaryGlove/modelo_es.h) is a **Neural Probabilistic Language Model (NPLM)** trained in PyTorch on **399,541 cleaned Spanish Tatoeba sentences** (`92 %` train / `4 %` validation / `4 %` test split, seed `42`) and row-wise symmetrically quantized to **`int8`**:
 
 ```text
-Contexto [w_{t-3}, w_{t-2}, w_{t-1}]
-  └─► Embeddings compartidos (5 000 × 64, weight tying) ──► Concat (192)
+Context [w_{t-3}, w_{t-2}, w_{t-1}]
+  └─► Shared Embeddings (5,000 × 64, weight tying) ──► Concat (192)
         └─► Linear(192 → 192) → LayerNorm → SiLU
               └─► Linear(192 → 64) → LayerNorm
-                    └─► Cuantización dinámica h2 (int16) × Embeddings (int8) + sesgo ──► Top-3
+                    └─► Dynamic int16 h2 × int8 Embeddings + bias ──► Top-3
 ```
 
-### Impacto de la cuantización `float32` → `int8`
+### Symmetric `float32` → `int8` Quantization Impact
 
 <p align="center">
-  <img src="docs/assets/tinyml_cuantizacion.png" alt="Impacto de la cuantización simétrica int8 en ESP32-S3" width="95%">
+  <img src="docs/assets/tinyml_quantization.png" alt="Impact of Symmetric int8 Quantization on ESP32-S3" width="95%">
 </p>
 
-| Métrica (predicción sin prefijo, 5 000 clases) | `float32` (PC) | `int8` (ESP32-S3) | Diferencia |
+| Metric (prefix-free next-word prediction, 5,000 classes) | `float32` (PC) | `int8` (ESP32-S3) | Delta |
 |---|---:|---:|---:|
-| Tamaño de pesos en Flash | `1 465.0 KB` | **`403.7 KB`** | **3.63× menor (−72.4 %)** |
-| Perplejidad | `77.71` | **`77.73`** | `+0.02` (+0.026 %) |
-| Exactitud Top-1 | `18.47 %` | **`18.48 %`** | `+0.01 pp` |
-| Exactitud Top-3 | `32.17 %` | **`32.15 %`** | `−0.02 pp` |
+| Weight footprint in Flash | `1,465.0 KB` | **`403.7 KB`** | **3.63× smaller (−72.4 %)** |
+| Perplexity | `77.71` | **`77.73`** | `+0.02` (+0.026 %) |
+| Top-1 Accuracy | `18.47 %` | **`18.48 %`** | `+0.01 pp` |
+| Top-3 Accuracy | `32.17 %` | **`32.15 %`** | `−0.02 pp` |
 
-### Validación experimental en hardware real (ESP32-S3)
+### Experimental Validation on Real Hardware (ESP32-S3)
 
 <p align="center">
-  <img src="docs/assets/resultados_hardware.png" alt="Validación experimental de BinaryGlove en hardware ESP32-S3" width="100%">
+  <img src="docs/assets/hardware_results.png" alt="Experimental Validation on Real ESP32-S3 Hardware" width="100%">
 </p>
 
-En prueba pareada de 8 frases en español (`260–261` caracteres) ejecutada directamente sobre la ESP32-S3:
-- **Reducción de esfuerzo motriz:** de `1 288` a **`607` toques capacitivos** (**−52.9 %**; de `4.95` a `2.33` toques/carácter).
-- **Ahorro de pulsaciones (KSR):** **`68.3 %`** de caracteres completados por el predictor.
-- **Velocidad de escritura:** de `3.71 WPM` a **`10.44 WPM`** (**2.80× más rápido**, −64.3 % de tiempo).
-- **Latencia de inferencia TinyML:** **`30.76 ms`** media con prefijo (`67.45 ms` máx. en sesión; `69.48 ms` sin prefijo), muy por debajo del umbral interactivo de `150 ms`.
+In a paired benchmark of 8 Spanish sentences (`260–261` characters) executed directly on the ESP32-S3:
+- **Motor effort reduction:** from `1,288` down to **`607` capacitive touches** (**−52.9 %**; `4.95` → `2.33` touches/char).
+- **Keystroke Savings Rate (KSR):** **`68.3 %`** of output characters completed by the predictor.
+- **Typing speed:** from `3.71 WPM` to **`10.44 WPM`** (**2.80× faster**, −64.3 % typing time).
+- **TinyML inference latency:** **`30.76 ms`** mean with prefix (`67.45 ms` session max; `69.48 ms` prefix-free across all 5,000 classes), well below the `150 ms` interactive threshold.
 
 ---
 
-## Estructura del repositorio
+## Repository Structure
 
 ```text
 BinaryGlove/
-├── README.md                          # Documentación principal del proyecto
-├── CREDITS.md                         # Créditos, licencias de corpus y bibliotecas
+├── README.md                          # Main documentation (English)
+├── README.es.md                       # Spanish documentation
+├── CREDITS.md                         # Project credits, dataset licenses & libraries
 ├── firmware/
-│   ├── BinaryGlove/                   # Sketch principal de Arduino (compilar carpeta completa)
-│   │   ├── BinaryGlove.ino            # Punto de entrada: BLE HID, touch adaptativo, voz, SPIFFS y telemetría
-│   │   ├── functions.ino              # Decodificador Braille español, Bloq Mayús y puntuación
-│   │   ├── VERSION_3_VOZ_BG.ino       # Síntesis de voz offline I2S (MAX98357A + eSpeak NG)
-│   │   ├── Predictor.h                # Interfaz del motor TinyML y perfil de usuario
-│   │   ├── Predictor.cpp              # Inferencia int8 (dotInt16Int8), tolerancia a tildes y aprendizaje local
-│   │   └── modelo_es.h                # Pesos cuantizados y vocabulario de 5 000 palabras (autogenerado)
+│   ├── BinaryGlove/                   # Main Arduino sketch (compile all files together)
+│   │   ├── BinaryGlove.ino            # Entry point: BLE HID, adaptive touch, voice, SPIFFS, telemetry
+│   │   ├── functions.ino              # Spanish Braille decoder, Caps Lock & smart punctuation
+│   │   ├── VERSION_3_VOZ_BG.ino       # Offline I2S TTS (MAX98357A + eSpeak NG)
+│   │   ├── Predictor.h                # TinyML inference & user-profile interface
+│   │   ├── Predictor.cpp              # int8 inference (dotInt16Int8), accent tolerance & online learning
+│   │   └── modelo_es.h                # Quantized weights & 5,000-word Spanish vocabulary (auto-generated)
 │   └── Prueba_Hardware/
-│       └── Prueba_Hardware.ino        # Sketch de diagnóstico (soldaduras, cortos, I2S, Flash, PSRAM, SPIFFS)
+│       └── Prueba_Hardware.ino        # Hardware diagnostic sketch (pads, shorts, I2S, Flash, PSRAM, SPIFFS)
 ├── training/
-│   ├── generar_modelo.py              # Pipeline en PyTorch para entrenar, evaluar y exportar modelo_es.h
-│   └── requirements.txt               # Dependencias de Python
+│   ├── generar_modelo.py              # PyTorch pipeline to train, evaluate & export modelo_es.h
+│   └── requirements.txt               # Python dependencies
 └── docs/
-    ├── pinout_guante.html             # Esquema vectorial interactivo de pinout
-    └── assets/                        # Diagramas técnicos y gráficas de evaluación
-        ├── arquitectura_sistema.png
-        ├── diagrama_bloques.svg
-        ├── plano_tecnico_guante.svg
-        ├── pinout_guante.png
-        ├── tinyml_cuantizacion.png
-        └── resultados_hardware.png
+    ├── glove_pinout.html              # Interactive pinout diagram (English)
+    ├── pinout_guante.html             # Interactive pinout diagram (Spanish)
+    └── assets/                        # Architecture diagrams, drawings & benchmark charts (EN + es/)
 ```
 
 ---
 
-## Instalación y carga del firmware
+## Installation & Flashing
 
-### 1. Requisitos en Arduino IDE
+### 1. Arduino IDE Setup
 
-1. En el **Gestor de placas**, instala **`esp32` by Espressif Systems `3.3.12`**.
-2. Selecciona la placa **ESP32S3 Dev Module** (N16R8) con los siguientes parámetros:
+1. In **Boards Manager**, install **`esp32` by Espressif Systems `3.3.12`**.
+2. Select **ESP32S3 Dev Module** (N16R8) with:
    - **Flash Size:** `16MB`
    - **PSRAM:** `OPI PSRAM`
-   - **Partition Scheme:** `Huge APP (3MB No OTA/1MB SPIFFS)` *(el binario compilado ocupa ~2.18 MB, ≈ 72.7 % de `app0`)*
-   - **USB CDC On Boot:** `Enabled` *(si usas el puerto USB nativo para el Monitor Serie)*
-3. En el **Gestor de bibliotecas**, instala:
+   - **Partition Scheme:** `Huge APP (3MB No OTA/1MB SPIFFS)` *(compiled binary is ~2.18 MiB, ≈ 72.7 % of `app0`)*
+   - **USB CDC On Boot:** `Enabled` *(if using native USB for Serial Monitor)*
+3. In **Library Manager**, install:
    - **`HijelHID_BLEKeyboard`** `0.6.0`
    - **`NimBLE-Arduino`** `2.5.2`
    - **`BackgroundAudio`** `1.4.4`
-   *(SPIFFS viene incluido en el core de ESP32.)*
+   *(SPIFFS is bundled with the ESP32 Arduino core.)*
 
-### 2. Diagnóstico inicial del hardware (opcional)
+### 2. Optional Hardware Diagnostics
 
-Antes de cargar el firmware principal, puedes flashear [`firmware/Prueba_Hardware/Prueba_Hardware.ino`](firmware/Prueba_Hardware/Prueba_Hardware.ino) para verificar los 12 pads táctiles, descartar cortos entre pines vecinos y probar el bus I2S, la Flash, la PSRAM y SPIFFS.
+Before flashing the main firmware, you can upload [`firmware/Prueba_Hardware/Prueba_Hardware.ino`](firmware/Prueba_Hardware/Prueba_Hardware.ino) to verify all 12 touch pads, check for solder bridges between adjacent pins, and test I2S audio, Flash, PSRAM, and SPIFFS.
 
-### 3. Carga del firmware principal y emparejamiento
+### 3. Flashing & Bluetooth Pairing
 
-1. Abre [`firmware/BinaryGlove/BinaryGlove.ino`](firmware/BinaryGlove/BinaryGlove.ino) en Arduino IDE manteniendo todos los archivos de `firmware/BinaryGlove/` en la misma carpeta.
-2. Compila y carga en la ESP32-S3.
-3. Empareja el dispositivo Bluetooth **`BinaryGlove`** desde tu PC, tableta o teléfono.
-4. Selecciona la distribución de teclado **Español (Latinoamérica)** en el dispositivo receptor para que `ñ` y signos coincidan correctamente.
+1. Open [`firmware/BinaryGlove/BinaryGlove.ino`](firmware/BinaryGlove/BinaryGlove.ino) in Arduino IDE (keeping all files inside `firmware/BinaryGlove/` together).
+2. Compile and upload to your ESP32-S3.
+3. Pair the Bluetooth device **`BinaryGlove`** on your host PC, tablet, or smartphone.
+4. Set the host keyboard layout to **Spanish (Latin America)** so `ñ` and accented characters map accurately.
 
-> **Nota de inicialización:** En `setup()`, BLE se inicializa antes que I2S/eSpeak NG y SPIFFS para reservar SRAM interna contigua y evitar fragmentación de memoria.
+> **Boot memory note:** Inside `setup()`, BLE is initialized before I2S/eSpeak NG and SPIFFS to reserve contiguous internal SRAM and prevent heap fragmentation.
 
 ---
 
-## Comandos del Monitor Serie (`115200 baud`)
+## Serial Monitor Commands (`115200 baud`)
 
-| Comando | Acción |
+| Command | Action |
 |---|---|
-| `t` | Ejecuta una prueba de voz offline («hola»). |
-| `s` | Muestra hasta las 15 palabras más aprendidas del perfil personal en SPIFFS. |
-| `r` | Reinicia el perfil personal almacenado en SPIFFS. |
-| `v` | Imprime las lecturas táctiles filtradas actuales (`valor / base`) de los 12 pines. |
-| `c` | Recalibra al instante las líneas base táctiles. |
-| `e` | Activa o desactiva el eco de voz al finalizar cada palabra manual (activo por defecto). |
-| `m` / `M` | Muestra (`m`) o reinicia (`M`) las métricas de sesión (toques, sugerencias, latencia TinyML y ahorro KSR %). |
+| `t` | Runs an offline voice test («hola»). |
+| `s` | Lists up to the top 15 user-learned words stored in SPIFFS. |
+| `r` | Resets the personal user profile stored in SPIFFS. |
+| `v` | Prints live filtered capacitive touch readings (`value / baseline`) for all 12 pins. |
+| `c` | Immediately recalibrates touch baselines. |
+| `e` | Toggles spoken word echo when finishing a manually typed word (enabled by default). |
+| `m` / `M` | Displays (`m`) or resets (`M`) session metrics (touches, suggestions, TinyML latency & KSR %). |
 
 ---
 
-## Reentrenamiento del modelo TinyML
+## Retraining the TinyML Model
 
-Si deseas reentrenar o modificar el vocabulario/hiperparámetros y regenerar [`firmware/BinaryGlove/modelo_es.h`](firmware/BinaryGlove/modelo_es.h):
+To retrain the neural model or customize vocabulary/hyperparameters and regenerate [`firmware/BinaryGlove/modelo_es.h`](firmware/BinaryGlove/modelo_es.h):
 
 ```bash
 pip install -r training/requirements.txt
 python training/generar_modelo.py --epocas 8
 ```
 
-El script descarga automáticamente el corpus español de Tatoeba si no existe en `training/` (o acepta `--corpus RUTA` para un archivo local), evalúa `float32` vs `int8` y sobrescribe `firmware/BinaryGlove/modelo_es.h`.
+The script automatically downloads the Spanish Tatoeba corpus into `training/` if missing (or accepts `--corpus PATH` for a local TSV), evaluates `float32` vs `int8`, and exports `firmware/BinaryGlove/modelo_es.h`.
 
 ---
 
-## Créditos y atribuciones
+## Credits & Acknowledgments
 
-- **Proyecto base:** Este repositorio toma como referencia e inspiración directa a **[Gloveraille](https://github.com/NaitMalekYoussef/Gloveraille)**, creado por **Youssef Nait Malek** ([`@NaitMalekYoussef`](https://github.com/NaitMalekYoussef)). Agradecemos enormemente su trabajo pionero en tecnología asistiva de código abierto para escritura Braille mediante guante Bluetooth.
-- **Datos y bibliotecas:** El entrenamiento utiliza frecuencias de **[wordfreq](https://github.com/rspeer/wordfreq)** (`CC BY-SA 4.0`) y oraciones en español de **[Tatoeba](https://tatoeba.org/en/downloads)** (`CC BY 2.0 Francia`), junto con **NimBLE-Arduino**, **HijelHID_BLEKeyboard** y **BackgroundAudio / eSpeak NG**. Consulta el detalle completo de licencias en [`CREDITS.md`](CREDITS.md).
+- **Original Project:** BinaryGlove builds directly upon the inspiration and open-source Braille Bluetooth glove concept created by **Youssef Nait Malek** ([`@NaitMalekYoussef`](https://github.com/NaitMalekYoussef)) in **[Gloveraille](https://github.com/NaitMalekYoussef/Gloveraille)**. Huge thanks for pioneering open-source wearable Braille assistive technology.
+- **Datasets & Open-Source Libraries:** Training uses word frequencies from **[wordfreq](https://github.com/rspeer/wordfreq)** (`CC BY-SA 4.0`) and Spanish sentences from **[Tatoeba](https://tatoeba.org/en/downloads)** (`CC BY 2.0 France`), alongside **NimBLE-Arduino**, **HijelHID_BLEKeyboard**, and **BackgroundAudio / eSpeak NG**. See [`CREDITS.md`](CREDITS.md) for full license attributions.
